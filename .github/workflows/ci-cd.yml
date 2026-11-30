@@ -30,13 +30,15 @@ jobs:
           node-version: 22
 
       - name: Check Project Files
-        shell: pwsh
+        shell: powershell
         run: |
           Get-ChildItem -Force
+
           if (!(Test-Path "package.json")) {
             Write-Error "package.json not found!"
           exit 1
           }
+
           Write-Host "package.json found successfully!"
       - name: Install Dependencies
         run: npm install
